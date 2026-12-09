@@ -64,7 +64,8 @@ nav a:hover{border-color:var(--gold)}
 .gal button:nth-child(2){grid-column:span 3;grid-row:span 2}
 .gal button:nth-child(3){grid-column:span 2;grid-row:span 2}
 .gal button:nth-child(4){grid-column:span 1;grid-row:span 2}
-.gal button:nth-child(5){grid-column:span 3;grid-row:span 1}
+.gal button:nth-child(5){grid-column:span 2;grid-row:span 1}
+.gal button:nth-child(6){grid-column:span 1;grid-row:span 1}
 .gal svg{width:100%;height:100%;display:block;transition:transform .5s}
 .gal button:hover svg{transform:scale(1.07)}
 .gal span{position:absolute;left:10px;bottom:8px;color:var(--cream);font:600 14px Mukta,sans-serif;text-shadow:0 1px 4px #000}
@@ -109,6 +110,7 @@ footer .cred{grid-column:1/-1;border-top:1px solid rgba(244,233,213,.3);padding-
  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
  .gal button:nth-child(n){grid-column:span 1;grid-row:span 1}
  .gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
+ .gal button:nth-child(6){grid-column:span 2;grid-row:span 1}
  .map{height:300px}
  .sticky{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 }
@@ -116,3 +118,14 @@ footer .cred{grid-column:1/-1;border-top:1px solid rgba(244,233,213,.3);padding-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 
 .pic img,.gal img,#lb img{width:100%;height:100%;object-fit:cover;display:block}.gal img{transition:transform .5s}.gal button:hover img{transform:scale(1.07)}
+.hero-photo{aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.pic img{transition:transform .45s ease}.menu .pic:hover img{transform:scale(1.04)}
+.items li{align-items:center;cursor:pointer;transition:background .2s}
+.items li.active,.items li:hover{background:rgba(150,63,50,.06)}
+.dish-info{display:flex;align-items:center;gap:12px;min-width:0}
+.dish-thumb{width:56px;height:42px;object-fit:cover;border-radius:4px;flex-shrink:0;transition:transform .3s ease}
+.items li:hover .dish-thumb{transform:scale(1.06)}
+.chef li{display:flex;flex-direction:column;gap:12px}
+.chef-pic{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:rgba(0,0,0,.2)}
+.chef-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.chef li:hover .chef-pic img{transform:scale(1.06)}

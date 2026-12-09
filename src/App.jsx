@@ -1,18 +1,26 @@
 import {useState} from 'react'
 import {SITE} from './config'
-import {MENU,PRICES,PHOTOS,COL,GALLERY} from './data'
+import {MENU,PRICES,PHOTOS,DISH_PHOTOS,CHEF_PHOTOS,COL,GALLERY} from './data'
 import {tel,Svg,Ph,Art,Reveal,Loader,Header,Lightbox} from './components'
 const mapsDir=`https://www.google.com/maps/dir/?api=1&destination=${SITE.mapQuery}`
 const mapsOpen=`https://maps.google.com/?q=${SITE.mapQuery}`
 const Link=({v,l})=>v?<a href={v} target="_blank" rel="noopener">{l}</a>:<Ph l={l}/>
 function Menu(){
-  const keys=Object.keys(MENU);const [k,setK]=useState(keys[0])
+  const keys=Object.keys(MENU);const [k,setK]=useState(keys[0]);const [dish,setDish]=useState(null)
+  const activePhoto=(k==="Chef's Specials"&&dish&&CHEF_PHOTOS[dish])||(dish&&DISH_PHOTOS[dish])||PHOTOS[k]
+  const activeLabel=dish||k
   return <section className="sec" id="menu"><div className="wrap">
-    <h2 className="t">Our Menu</h2><p className="sub">Prices will be added soon. Call us for today's rates.</p>
-    <div className="tabs" role="tablist">{keys.map(x=><button key={x} role="tab" aria-selected={x===k} onClick={()=>setK(x)}>{x}</button>)}</div>
+    <h2 className="t">Our Menu</h2><p className="sub">Freshly prepared daily. Call us to order takeaway.</p>
+    <div className="tabs" role="tablist">{keys.map(x=><button key={x} role="tab" aria-selected={x===k} onClick={()=>{setK(x);setDish(null)}}>{x}</button>)}</div>
     <div className="menu" key={k}>
-      <div className="pic"><Art color={COL[k]} label={k} photo={PHOTOS[k]}/></div>
-      <ul className="items">{MENU[k].map(n=><li key={n}><span>{n}</span><i>{PRICES[n]||'Price: to be added'}</i></li>)}</ul>
+      <div className="pic"><Art color={COL[k]} label={activeLabel} photo={activePhoto}/></div>
+      <ul className="items">{MENU[k].map(n=>{
+        const photo=(k==="Chef's Specials"&&CHEF_PHOTOS[n])||DISH_PHOTOS[n]||PHOTOS[k]
+        return <li key={n} className={dish===n?'active':''} onMouseEnter={()=>setDish(n)} onClick={()=>setDish(n)}>
+          <div className="dish-info">{photo&&<img className="dish-thumb" src={photo} alt={n} loading="lazy"/>}<span>{n}</span></div>
+          <i>{PRICES[n]||'Price: to be added'}</i>
+        </li>
+      })}</ul>
     </div></div></section>
 }
 function Gallery(){
@@ -31,7 +39,7 @@ export default function App(){
      <div><h1>MANE OOTA</h1><h2>Taste the Tradition of Tulunadu</h2>
       <p>Authentic Mangalorean home-style cuisine. Fresh, traditional, homemade.</p>
       <div className="cta"><a className="btn gold" href="#menu">Explore menu</a><a className="btn line" href={tel}>Call to order</a></div></div>
-     <Svg i={1}/></div><Svg i={2}/></section>
+     <img className="plate hero-photo" src="/images/hero-spread.jpg" alt="Authentic Mangalorean food spread on a banana leaf with neer dosa, boiled rice, chicken curry, and coastal sides"/></div><Svg i={2}/></section>
    <section className="sec about" id="about"><div className="wrap"><Reveal>
      <h2>About Mane Oota</h2>
      <p>Mane Oota means a meal at home. We cook Mangalorean food the way it is cooked in Tulunadu kitchens: fresh ingredients, traditional recipes and a warm welcome at the table.</p>
@@ -39,7 +47,7 @@ export default function App(){
      <a className="btn gold" href="#menu">See what we serve</a></Reveal><Svg i={3}/></div></section>
    <Menu/>
    <section className="chef"><div className="wrap"><h2>Chef's Specials</h2>
-     <ul>{MENU["Chef's Specials"].map(x=><li key={x}>{x}</li>)}</ul>
+     <ul>{MENU["Chef's Specials"].map(x=><li key={x}><div className="chef-pic"><img src={CHEF_PHOTOS[x]||DISH_PHOTOS[x]} alt={x} loading="lazy"/></div><span>{x}</span></li>)}</ul>
      <p className="add">Optional add-ons: {MENU["Optional Add-ons"].join(', ')}</p></div></section>
    <Gallery/>
    <section className="sec heritage" id="heritage" style={{background:'#ecdcc0'}}><div className="wrap"><Reveal>
